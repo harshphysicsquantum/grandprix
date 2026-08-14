@@ -1,0 +1,41 @@
+timestamp,lap,lap_time,transcript,emotion,stress_score,confidence
+00:05,1,92.4,"The car feels good.",calm,0.18,0.91
+00:15,1,92.4,"Everything is under control.",neutral,0.22,0.89
+00:25,1,92.4,"The tyres feel okay.",calm,0.20,0.90
+00:35,1,92.4,"The car is stable.",neutral,0.24,0.88
+00:45,2,92.8,"The tyres are starting to slide.",fear,0.42,0.84
+00:55,2,92.8,"I am losing a little grip.",fear,0.46,0.82
+01:05,2,92.8,"The car is still manageable.",neutral,0.35,0.86
+01:15,2,92.8,"The rear feels unstable.",fear,0.48,0.81
+01:25,3,93.1,"The car feels different now.",neutral,0.40,0.85
+01:35,3,93.1,"I am struggling through the corner.",fear,0.55,0.80
+01:45,3,93.1,"There is too much movement.",fear,0.58,0.79
+01:55,3,93.1,"The tyres are getting worse.",fear,0.52,0.82
+02:05,4,96.2,"The tyres are losing grip through turn three.",angry,0.72,0.79
+02:15,4,96.2,"I cannot get the car to rotate.",angry,0.81,0.78
+02:25,4,96.2,"The car feels terrible.",angry,0.76,0.80
+02:35,4,96.2,"I am struggling to control it.",fear,0.69,0.82
+02:45,5,97.1,"The tyres are completely gone.",angry,0.78,0.77
+02:55,5,97.1,"This car is very difficult to drive.",angry,0.84,0.76
+03:05,5,97.1,"I am losing grip everywhere.",fear,0.73,0.81
+03:15,5,97.1,"We need to change something.",angry,0.80,0.79
+03:25,6,94.3,"The car is getting better.",neutral,0.48,0.84
+03:35,6,94.3,"I have slightly more control now.",calm,0.42,0.87
+03:45,6,94.3,"The tyres are recovering.",neutral,0.44,0.86
+03:55,6,94.3,"The balance feels better.",calm,0.38,0.89
+04:05,7,93.8,"The car feels much better.",calm,0.32,0.91
+04:15,7,93.8,"I can push again.",happy,0.28,0.92
+04:25,7,93.8,"The balance is good.",calm,0.30,0.90
+04:35,7,93.8,"Everything feels under control.",neutral,0.34,0.89
+04:45,8,95.0,"The tyres are starting to go again.",fear,0.58,0.82
+04:55,8,95.0,"I am struggling in the corners.",fear,0.64,0.80
+05:05,8,95.0,"The car feels unstable.",fear,0.61,0.81
+05:15,8,95.0,"I need to be careful.",neutral,0.54,0.84
+05:25,9,94.6,"The car is manageable.",neutral,0.46,0.86
+05:35,9,94.6,"The balance is improving.",calm,0.40,0.90
+05:45,9,94.6,"I feel more comfortable.",happy,0.35,0.91
+05:55,9,94.6,"The car feels stable again.",calm,0.38,0.91
+06:05,10,96.0,"The tyres are getting worse.",fear,0.63,0.82
+06:15,10,96.0,"I am losing grip again.",angry,0.71,0.79
+06:25,10,96.0,"The car is difficult through the corner.",angry,0.67,0.81
+06:35,10,96.0,"We are struggling with the tyres.",fear,0.60,0.83

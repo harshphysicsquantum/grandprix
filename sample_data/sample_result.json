@@ -1,0 +1,34 @@
+{
+  "transcript": "Box box box, confirm box this lap. Yeah copy, I'm boxing. Watch out, car behind is closing fast, closing fast! Okay okay I see him, I see him. Damn it, lost the rear on exit, that was close. Gap is one point two, keep pushing, keep pushing.",
+  "emotion": "tense",
+  "stress_score": 0.81,
+  "confidence": 0.78,
+  "source": "fallback_sample",
+  "metrics": {
+    "avg_stress": 0.64,
+    "peak_stress": 0.91,
+    "avg_lap_time": 92.4,
+    "best_lap_time": 88.7,
+    "correlation": 0.73,
+    "total_laps": 12
+  },
+  "stress_timeline": {
+    "labels": ["0:00", "0:15", "0:30", "0:45", "1:00", "1:15", "1:30", "1:45", "2:00", "2:15"],
+    "values": [0.32, 0.41, 0.38, 0.55, 0.62, 0.58, 0.81, 0.74, 0.69, 0.52]
+  },
+  "stress_vs_lap": {
+    "laps": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "lap_times": [94.1, 93.5, 92.8, 91.9, 90.7, 89.8, 88.7, 89.1, 90.4, 92.6, 94.8, 93.2],
+    "stress": [0.35, 0.38, 0.41, 0.47, 0.53, 0.58, 0.61, 0.66, 0.79, 0.88, 0.91, 0.72]
+  },
+  "avg_stress_by_lap": {
+    "laps": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "values": [0.35, 0.38, 0.41, 0.47, 0.53, 0.58, 0.61, 0.66, 0.79, 0.88, 0.91, 0.72]
+  },
+  "insights": [
+    "Stress peaked at lap 11, right before the slowest lap time of the stint — high stress is tracking directly with performance drop-off.",
+    "Radio tone stayed calm through laps 1-6 despite tightening gaps, suggesting strong composure under early pressure.",
+    "A sharp stress spike at lap 9 coincides with radio mention of a car closing fast — correlation score of 0.73 between stress and lap time degradation.",
+    "Best lap (88.7s, lap 7) occurred during a low-stress window, reinforcing that calmer radio communication aligns with faster pace."
+  ]
+}

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --track-black:#08080a;
+    --carbon:#151517;
+    --racing-red:#ff1400;
+    --deep-red:#8f0600;
+    --flag-white:#f4f4ee;
+    --drs-yellow:#ffcf00;
+    --ice-blue:#3fd0ff;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:100%;height:100%;background:var(--track-black);overflow:hidden;font-family:'Titillium Web',sans-serif;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  .bg-photo{
+    position:absolute; inset:0; z-index:0;
+    background:linear-gradient(180deg, #0c0c0e 0%, #141416 55%, #0a0a0b 100%);
+    overflow:hidden;
+  }
+  .bg-photo-img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center 35%;
+    filter:saturate(1.15) contrast(1.08);
+  }
+  .bg-photo::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 15%, rgba(255,20,0,0.10), transparent 60%),
+      linear-gradient(180deg, rgba(8,8,10,0.55) 0%, rgba(8,8,10,0.88) 68%, rgba(8,8,10,1) 100%);
+  }
+  .grain{
+    position:absolute; inset:0; z-index:1; pointer-events:none; opacity:0.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .grid-floor{
+    position:absolute; left:0; right:0; bottom:0; height:46%;
+    z-index:1;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,20,0,0.22) 0 2px, transparent 2px 90px);
+    background-size:100% 100%;
+    transform:perspective(340px) rotateX(58deg);
+    transform-origin:bottom;
+    -webkit-mask-image:linear-gradient(180deg, transparent, black 35%);
+    mask-image:linear-gradient(180deg, transparent, black 35%);
+    animation:grid-race 0.7s linear infinite;
+    opacity:0.55;
+  }
+  @keyframes grid-race{ from{background-position-x:0;} to{background-position-x:-90px;} }
+
+  .beam{
+    position:absolute; top:-10%; width:26vw; height:140%;
+    background:linear-gradient(180deg, rgba(255,255,255,0.10), transparent 70%);
+    transform:rotate(18deg);
+    filter:blur(6px);
+    z-index:1;
+    animation:beam-sweep 7s ease-in-out infinite;
+    opacity:0.5;
+  }
+  .beam.b2{ right:-6vw; transform:rotate(-18deg); animation-delay:1.4s; background:linear-gradient(180deg, rgba(255,20,0,0.14), transparent 70%);}
+  .beam.b1{ left:-8vw; }
+  @keyframes beam-sweep{
+    0%,100%{opacity:0.25; transform:translateX(0) rotate(18deg);}
+    50%{opacity:0.6; transform:translateX(6vw) rotate(14deg);}
+  }
+
+  .speed-layer{ position:absolute; inset:0; z-index:1; overflow:hidden; opacity:0;
+    -webkit-mask-image:linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+    mask-image:linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+    animation:reveal-lines 0.4s linear 3.3s forwards;
+  }
+  @keyframes reveal-lines{ to{opacity:0.45;} }
+  .speed-line{ position:absolute; height:2px; width:55%; left:-60%;
+    background:linear-gradient(90deg, transparent, rgba(244,244,238,0.85), transparent);
+    animation:zoom-line linear infinite; }
+  .speed-line.red{ background:linear-gradient(90deg, transparent, rgba(255,20,0,0.9), transparent); height:1px;}
+  @keyframes zoom-line{ from{transform:translateX(0);} to{transform:translateX(220vw);} }
+
+  .scene{ position:relative; width:100vw; height:100vh; z-index:2;
+    display:flex; flex-direction:column; align-items:center; justify-content:space-between; }
+
+  .lights-rig{
+    position:absolute; top:14%; left:50%; transform:translateX(-50%);
+    display:flex; gap:clamp(10px,2.6vw,22px);
+    padding:10px clamp(14px,3vw,26px);
+    background:linear-gradient(180deg, #1a1a1c, #0c0c0d);
+    border:1px solid #2a2a2d;
+    border-radius:6px;
+    box-shadow:0 14px 40px rgba(0,0,0,0.6);
+    z-index:5;
+    animation:rig-fade-out 0.6s ease-in 3.15s forwards;
+  }
+  @keyframes rig-fade-out{ to{opacity:0; visibility:hidden; transform:translateX(-50%) translateY(-16px);} }
+  .light-col{ display:flex; flex-direction:column; gap:8px; }
+  .bulb{
+    width:clamp(14px,2.6vw,22px); height:clamp(14px,2.6vw,22px);
+    border-radius:50%;
+    background:#3a0603;
+    box-shadow:inset 0 0 6px rgba(0,0,0,0.6);
+  }
+  .light-col:nth-child(1) .bulb{ animation:light-on 0.25s ease-out 0.2s forwards; }
+  .light-col:nth-child(2) .bulb{ animation:light-on 0.25s ease-out 0.75s forwards; }
+  .light-col:nth-child(3) .bulb{ animation:light-on 0.25s ease-out 1.3s forwards; }
+  .light-col:nth-child(4) .bulb{ animation:light-on 0.25s ease-out 1.85s forwards; }
+  .light-col:nth-child(5) .bulb{ animation:light-on 0.25s ease-out 2.4s forwards; }
+  @keyframes light-on{
+    to{ background:radial-gradient(circle at 35% 30%, #ff5a3c, var(--racing-red) 55%, var(--deep-red) 100%);
+        box-shadow:0 0 16px 4px rgba(255,20,0,0.85), 0 0 34px 10px rgba(255,20,0,0.35); }
+  }
+  .lights-rig .bulb{ animation-fill-mode:forwards; }
+  .lights-rig::after{
+    content:""; position:absolute; inset:0; border-radius:6px;
+    animation:lights-out-flash 0.35s ease-out 3s forwards; opacity:0;
+    background:rgba(255,255,255,0.9);
+  }
+  @keyframes lights-out-flash{ 0%{opacity:0;} 40%{opacity:0.9;} 100%{opacity:0;} }
+
+  .go-flash{
+    position:fixed; inset:0; z-index:4; background:var(--flag-white);
+    opacity:0; pointer-events:none;
+    animation:go-flash 0.5s ease-out 3s forwards;
+  }
+  @keyframes go-flash{ 0%{opacity:0;} 15%{opacity:0.9;} 100%{opacity:0;} }
+
+  .credit{
+    position:relative; z-index:3; text-align:center;
+    padding-top:clamp(24px,5vh,54px);
+    opacity:0; animation:fade-down 0.8s ease-out 3.3s forwards;
+  }
+  @keyframes fade-down{ from{opacity:0; transform:translateY(-14px);} to{opacity:1; transform:translateY(0);} }
+  .credit .eyebrow{
+    font-family:'Rajdhani',sans-serif; font-size:clamp(10px,1.6vw,12px);
+    letter-spacing:0.5em; color:var(--drs-yellow); text-transform:uppercase; font-weight:700;
+  }
+  .credit .names{
+    margin-top:10px; font-style:italic; font-weight:900; letter-spacing:0.02em;
+    text-transform:uppercase; font-size:clamp(24px,5.2vw,44px); color:var(--flag-white);
+    display:flex; gap:0.5em; justify-content:center; flex-wrap:wrap;
+    text-shadow:0 0 30px rgba(255,20,0,0.35);
+  }
+  .credit .names span{ position:relative; padding:0 0.1em; }
+  .credit .names span:not(:last-child)::after{
+    content:"/"; position:absolute; right:-0.42em; color:var(--racing-red); font-style:normal;
+  }
+
+  .stage{ position:relative; flex:1; width:100%; display:flex; align-items:center; justify-content:center; z-index:3; }
+
+  .car-rig{
+    position:relative; width:min(80vw,660px);
+    transform:translateX(0) scale(0.97);
+    opacity:0;
+    animation:car-appear 0.01s linear 3s forwards, launch 1.15s cubic-bezier(0.5,0,0.35,1) 3.05s forwards;
+  }
+  @keyframes car-appear{ to{opacity:1;} }
+  @keyframes launch{
+    0%{ transform:translateX(-6vw) scale(0.97); }
+    12%{ transform:translateX(-9vw) scale(0.97); }
+    100%{ transform:translateX(130vw) scale(1.04); }
+  }
+
+  .car-svg{ width:100%; height:auto; display:block; filter:drop-shadow(0 20px 34px rgba(0,0,0,0.6)); }
+
+  .wheel{ transform-origin:center; animation:spin 0.16s linear infinite; }
+  @keyframes spin{ to{transform:rotate(360deg);} }
+
+  .glow-dot{ animation:pulse-glow 1s ease-in-out infinite; }
+  @keyframes pulse-glow{ 0%,100%{opacity:0.6;} 50%{opacity:1;} }
+
+  .flame{
+    transform-origin:right center;
+    animation:flame-flicker 0.12s linear infinite;
+  }
+  @keyframes flame-flicker{
+    0%{ transform:scaleX(1) scaleY(1); opacity:0.9; }
+    50%{ transform:scaleX(1.35) scaleY(0.85); opacity:1; }
+    100%{ transform:scaleX(0.9) scaleY(1.1); opacity:0.85; }
+  }
+
+  .smoke{ position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(230,230,228,0.55), rgba(230,230,228,0) 70%);
+    animation:smoke-puff 1.4s ease-out forwards; }
+  @keyframes smoke-puff{
+    0%{ transform:scale(0.3) translateY(0); opacity:0.7; }
+    100%{ transform:scale(2.6) translateY(-40px) translateX(-60px); opacity:0; }
+  }
+
+  .spark{ position:absolute; width:3px; height:3px; border-radius:50%; background:var(--drs-yellow);
+    box-shadow:0 0 6px 2px rgba(255,207,0,0.8); animation:spark-fly 0.5s ease-out forwards; }
+  @keyframes spark-fly{
+    0%{ transform:translate(0,0) scale(1); opacity:1; }
+    100%{ transform:translate(var(--dx,-30px), var(--dy,10px)) scale(0.2); opacity:0; }
+  }
+
+  .rear-trail{
+    position:absolute; top:50%; right:100%; width:80vw; height:2px; transform:translateY(-50%);
+    background:linear-gradient(90deg, transparent, rgba(255,20,0,0.9));
+    opacity:0; animation:trail-flash 1.1s ease-out 3.05s forwards;
+  }
+  .rear-trail.t2{ top:44%; height:1px; background:linear-gradient(90deg, transparent, rgba(255,207,0,0.7)); animation-delay:3.1s; }
+  .rear-trail.t3{ top:57%; height:1px; background:linear-gradient(90deg, transparent, rgba(244,244,238,0.5)); animation-delay:3.2s; }
+  @keyframes trail-flash{ 0%{opacity:0;} 10%{opacity:1;} 70%{opacity:0.35;} 100%{opacity:0;} }
+
+  .cta-wrap{
+    position:relative; z-index:3; padding-bottom:clamp(40px,8vh,80px); padding-top:8px;
+    opacity:0; animation:fade-up 0.8s ease-out 4.0s forwards;
+  }
+  @keyframes fade-up{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+
+  .enter-btn{
+    position:relative; display:inline-flex; align-items:center; gap:16px;
+    padding:16px 38px;
+    background:transparent; border:2px solid var(--racing-red); color:var(--flag-white);
+    font-family:'Titillium Web',sans-serif; font-weight:700; font-style:italic; font-size:15px;
+    letter-spacing:0.3em; text-transform:uppercase; cursor:pointer; text-decoration:none;
+    clip-path:polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+    transition:letter-spacing 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+    box-shadow:0 0 22px rgba(255,20,0,0.25);
+    animation:btn-idle-pulse 2.2s ease-in-out 4.6s infinite;
+  }
+  @keyframes btn-idle-pulse{
+    0%,100%{ box-shadow:0 0 18px rgba(255,20,0,0.22); }
+    50%{ box-shadow:0 0 34px rgba(255,20,0,0.55); }
+  }
+  .enter-btn::before{
+    content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--racing-red), var(--deep-red));
+    transform:scaleX(0); transform-origin:left; transition:transform 0.3s ease; z-index:-1;
+  }
+  .enter-btn:hover{ letter-spacing:0.36em; box-shadow:0 0 40px rgba(255,20,0,0.7); }
+  .enter-btn:hover::before{ transform:scaleX(1); }
+  .enter-btn:active{ transform:translateY(1px) scale(0.99); }
+  .enter-btn .arrow{ display:inline-block; transition:transform 0.25s ease; }
+  .enter-btn:hover .arrow{ transform:translateX(6px); }
+  .enter-btn:focus-visible{ outline:2px solid var(--drs-yellow); outline-offset:4px; }
+
+  .checker-strip{
+    position:absolute; left:0; right:0; bottom:0; height:30px; z-index:2;
+    background-image:conic-gradient(var(--flag-white) 90deg, var(--track-black) 90deg 180deg, var(--flag-white) 180deg 270deg, var(--track-black) 270deg);
+    background-size:30px 30px; opacity:0.85;
+    -webkit-mask-image:linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
+    mask-image:linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="bg-photo">
+    <!-- CHANGED: Now using Flask's url_for to locate image.png inside /static folder -->
+    <img class="bg-photo-img" src="{{ url_for('static', filename='image.png') }}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{style:'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff5a3c;font-family:sans-serif;font-size:14px;letter-spacing:0.05em;background:#141416;', textContent:'Image not found: place image.png inside static/ folder'}))">
+  </div>
+  <div class="grid-floor"></div>
+  <div class="beam b1"></div>
+  <div class="beam b2"></div>
+  <div class="grain"></div>
+  <div class="speed-layer" id="speedLayer"></div>
+  <div class="go-flash"></div>
+
+  <div class="lights-rig">
+    <div class="light-col"><div class="bulb"></div></div>
+    <div class="light-col"><div class="bulb"></div></div>
+    <div class="light-col"><div class="bulb"></div></div>
+    <div class="light-col"><div class="bulb"></div></div>
+    <div class="light-col"><div class="bulb"></div></div>
+  </div>
+
+  <div class="credit">
+    <div class="eyebrow">— Driven by —</div>
+    <div class="names">
+      <span>Sanskriti</span><span>Subhang</span><span>Harsh</span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="car-rig" id="carRig">
+      <div class="rear-trail t1"></div>
+      <div class="rear-trail t2"></div>
+      <div class="rear-trail t3"></div>
+      <div id="fxLayer"></div>
+
+      <svg class="car-svg" viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="320" cy="196" rx="230" ry="12" fill="rgba(0,0,0,0.5)"/>
+
+        <!-- front wing -->
+        <rect x="16" y="140" width="6" height="34" rx="1" fill="#0c0c0d"/>
+        <path d="M16 168 L20 148 L34 146 L100 152 L100 168 L34 172 Z" fill="#111214"/>
+        <path d="M40 154 L98 156 L98 164 L40 166 Z" fill="var(--racing-red)"/>
+
+        <!-- nose cone -->
+        <path d="M96 158 C 130 156, 160 150, 182 138 C 198 128, 210 118, 222 108
+                 L 246 108 C 240 118, 230 128, 214 140 C 192 156, 156 166, 96 168 Z"
+              fill="var(--racing-red)"/>
+        <path d="M198 128 C 210 120, 222 114, 236 111 L242 118 C 230 122, 218 128, 208 136 Z" fill="#141416"/>
+
+        <!-- halo + cockpit -->
+        <path d="M246 108 C 252 90, 268 76, 290 74 C 312 76, 326 90, 330 108
+                 L318 108 C 314 96, 302 88, 290 87 C 278 88, 266 96, 260 108 Z" fill="#1c1c1e"/>
+        <path d="M254 108 L266 108 L266 118 L254 118 Z" fill="#0c0c0d"/>
+        <path d="M312 108 L324 108 L324 118 L312 118 Z" fill="#0c0c0d"/>
+        <circle class="glow-dot" cx="290" cy="96" r="5" fill="var(--ice-blue)"/>
+
+        <!-- engine cover / sidepod -->
+        <path d="M246 118 L330 118 C 380 116, 430 122, 470 138 C 480 142, 486 148, 486 154
+                 L486 160 L430 160 C 420 148, 400 148, 392 160 L 270 160
+                 C 262 146, 244 146, 236 160 L 100 168 L96 158 L 236 148
+                 C 234 132, 240 122, 246 118 Z" fill="var(--racing-red)"/>
+
+        <!-- sponsor stripes -->
+        <path d="M250 130 L420 122 L432 134 L258 144 Z" fill="var(--flag-white)" opacity="0.92"/>
+        <path d="M256 137 L426 129 L430 133 L260 141 Z" fill="var(--ice-blue)" opacity="0.55"/>
+
+        <!-- air intake -->
+        <path d="M300 118 C 312 108, 328 106, 340 112 L 338 122 C 326 118, 314 120, 306 126 Z" fill="#0c0c0d"/>
+
+        <!-- rear wing -->
+        <rect x="480" y="146" width="8" height="40" rx="1" fill="#0c0c0d"/>
+        <rect x="556" y="70" width="7" height="86" rx="1" fill="#0c0c0d"/>
+        <path d="M488 96 L556 88 L556 100 L488 108 Z" fill="var(--racing-red)"/>
+        <path d="M488 108 L556 102 L556 112 L488 118 Z" fill="#141416"/>
+
+        <!-- diffuser + rear light bar -->
+        <path d="M486 154 L520 150 C 530 152, 530 160, 520 162 L486 160 Z" fill="#1c1c1e"/>
+        <rect x="522" y="150" width="30" height="6" rx="2" fill="#111214"/>
+        <rect x="522" y="148" width="30" height="2" fill="var(--racing-red)"/>
+
+        <!-- exhaust flame -->
+        <path class="flame" d="M16 158 C 2 158, -8 160, -16 162 C -8 164, 2 168, 16 168 Z" fill="var(--drs-yellow)"/>
+        <path class="flame" d="M16 160 C 6 160, -2 162, -8 163 C -2 164, 6 166, 16 166 Z" fill="#fff3c4"/>
+
+        <!-- front wheel -->
+        <g class="wheel" style="transform-origin:150px 172px;">
+          <circle cx="150" cy="172" r="30" fill="#0c0c0d"/>
+          <circle cx="150" cy="172" r="14" fill="#3a3a3d"/>
+          <circle cx="150" cy="172" r="14" fill="none" stroke="#111" stroke-width="3"/>
+          <line x1="150" y1="158" x2="150" y2="186" stroke="#111" stroke-width="3"/>
+          <line x1="136" y1="172" x2="164" y2="172" stroke="#111" stroke-width="3"/>
+        </g>
+        <line x1="150" y1="172" x2="200" y2="150" stroke="#2a2a2c" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- rear wheel -->
+        <g class="wheel" style="transform-origin:485px 172px;">
+          <circle cx="485" cy="172" r="32" fill="#0c0c0d"/>
+          <circle cx="485" cy="172" r="15" fill="#3a3a3d"/>
+          <circle cx="485" cy="172" r="15" fill="none" stroke="#111" stroke-width="3"/>
+          <line x1="485" y1="157" x2="485" y2="187" stroke="#111" stroke-width="3"/>
+          <line x1="470" y1="172" x2="500" y2="172" stroke="#111" stroke-width="3"/>
+        </g>
+        <line x1="485" y1="172" x2="440" y2="150" stroke="#2a2a2c" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="checker-strip"></div>
+
+  <div class="cta-wrap">
+    <!-- CHANGED: Points directly to python function `index` via Flask url_for -->
+    <a class="enter-btn" id="enterBtn" href="{{ url_for('index') }}">
+      Enter site <span class="arrow">&rarr;</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  const speedLayer = document.getElementById('speedLayer');
+  for (let i = 0; i < 14; i++) {
+    const line = document.createElement('div');
+    line.className = 'speed-line' + (Math.random() > 0.6 ? ' red' : '');
+    line.style.top = (Math.random() * 100) + '%';
+    line.style.width = (28 + Math.random() * 42) + '%';
+    line.style.animationDuration = (1.8 + Math.random() * 2.6) + 's';
+    line.style.animationDelay = (Math.random() * -6) + 's';
+    speedLayer.appendChild(line);
+  }
+
+  const fxLayer = document.getElementById('fxLayer');
+  function puffSmoke(delay){
+    setTimeout(() => {
+      const s = document.createElement('div');
+      s.className = 'smoke';
+      const size = 26 + Math.random() * 30;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = (140 + Math.random() * 20) + 'px';
+      s.style.top = (150 + Math.random() * 10) + 'px';
+      fxLayer.appendChild(s);
+      setTimeout(() => s.remove(), 1500);
+    }, delay);
+  }
+  function popSpark(delay){
+    setTimeout(() => {
+      const sp = document.createElement('div');
+      sp.className = 'spark';
+      sp.style.left = (585 + Math.random() * 20) + 'px';
+      sp.style.top = (148 + Math.random() * 8) + 'px';
+      sp.style.setProperty('--dx', (-20 - Math.random() * 40) + 'px');
+      sp.style.setProperty('--dy', (Math.random() * 20 - 5) + 'px');
+      fxLayer.appendChild(sp);
+      setTimeout(() => sp.remove(), 550);
+    }, delay);
+  }
+  for (let i = 0; i < 6; i++) puffSmoke(2950 + i * 90);
+  for (let i = 0; i < 10; i++) popSpark(3000 + i * 60);
+
+  const enterBtn = document.getElementById('enterBtn');
+  if (enterBtn) {
+    enterBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.body.style.transition = 'opacity 0.4s ease';
+      document.body.style.opacity = '0';
+      const dest = enterBtn.getAttribute('href') || '#';
+      setTimeout(() => { window.location.href = dest; }, 400);
+    });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silent Co-Driver — AI Performance Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="track-line"></div>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">SCD</span>
+      <div class="brand-text">
+        <h1>SILENT CO&#8209;DRIVER</h1>
+        <p>AI&#8209;Powered Driver Performance Intelligence</p>
+      </div>
+    </div>
+    <div class="module-status" id="moduleStatus">
+      <span class="status-pill" id="pillAI">AI ENGINE &middot; CHECKING</span>
+      <span class="status-pill" id="pillAnalytics">ANALYTICS &middot; CHECKING</span>
+    </div>
+  </div>
+</header>
+
+<main class="dashboard">
+
+  <!-- 1. AUDIO UPLOAD -->
+  <section class="card card-upload" id="section-upload">
+    <div class="card-head">
+      <span class="eyebrow">01 &mdash; INPUT</span>
+      <h2>Audio Upload</h2>
+    </div>
+    <div class="upload-zone" id="dropZone">
+      <input type="file" id="audioInput" accept=".mp3,.wav,.m4a,.ogg,.webm" hidden>
+      <div class="upload-prompt" id="uploadPrompt">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4M12 4L7 9M12 4l5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <p><strong>Drop radio audio here</strong> or click to browse</p>
+        <span class="muted">MP3, WAV, M4A, OGG &middot; up to 50MB</span>
+      </div>
+      <div class="upload-prompt" id="samplePrompt" hidden>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <p><strong>Sample radio clip ready</strong></p>
+        <span class="muted">Click Analyze below to run the demo pipeline</span>
+      </div>
+      <audio id="audioPlayer" controls hidden></audio>
+    </div>
+    <div class="upload-actions">
+      <button class="btn btn-ghost" id="useSampleBtn" type="button">Use Sample Radio Clip</button>
+      <button class="btn btn-primary" id="analyzeBtn" type="button" disabled>Analyze</button>
+    </div>
+    <p class="hint" id="fileHint">No file selected.</p>
+  </section>
+
+  <!-- loading state -->
+  <section class="loading-state" id="loadingState" hidden>
+    <div class="spinner"></div>
+    <p>Running transcript, emotion &amp; analytics pipeline&hellip;</p>
+  </section>
+
+  <div class="results" id="results" hidden>
+
+    <!-- 2. TRANSCRIPT -->
+    <section class="card" id="section-transcript">
+      <div class="card-head">
+        <span class="eyebrow">02 &mdash; TRANSCRIPT</span>
+        <h2>Radio Transcript</h2>
+      </div>
+      <p class="transcript-text" id="transcriptText">&mdash;</p>
+    </section>
+
+    <!-- 3. DRIVER STATE -->
+    <section class="card" id="section-driver-state">
+      <div class="card-head">
+        <span class="eyebrow">03 &mdash; DRIVER STATE</span>
+        <h2>Emotion &amp; Stress Read</h2>
+      </div>
+      <div class="driver-state-grid">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 200 120" class="gauge">
+            <defs>
+              <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3fb65f"/>
+                <stop offset="50%" stop-color="#f4b740"/>
+                <stop offset="100%" stop-color="#e23b3b"/>
+              </linearGradient>
+            </defs>
+            <path d="M20 100 A80 80 0 0 1 180 100" class="gauge-track"/>
+            <path d="M20 100 A80 80 0 0 1 180 100" class="gauge-fill" id="gaugeFill"/>
+            <line x1="100" y1="100" x2="100" y2="30" id="gaugeNeedle" class="gauge-needle"/>
+            <circle cx="100" cy="100" r="6" class="gauge-hub"/>
+          </svg>
+          <div class="gauge-label">
+            <span class="gauge-value" id="stressValue">&mdash;</span>
+            <span class="gauge-caption">STRESS SCORE</span>
+          </div>
+        </div>
+        <div class="state-details">
+          <div class="state-row">
+            <span class="state-key">Detected Emotion</span>
+            <span class="state-val" id="emotionValue">&mdash;</span>
+          </div>
+          <div class="state-row">
+            <span class="state-key">Model Confidence</span>
+            <span class="state-val" id="confidenceValue">&mdash;</span>
+          </div>
+          <div class="state-row">
+            <span class="state-key">Source</span>
+            <span class="state-val" id="sourceValue">&mdash;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KEY METRICS -->
+    <section class="card" id="section-metrics">
+      <div class="card-head">
+        <span class="eyebrow">04 &mdash; ANALYTICS</span>
+        <h2>Key Metrics</h2>
+      </div>
+      <div class="metrics-grid" id="metricsGrid">
+        <!-- populated by JS -->
+      </div>
+    </section>
+
+    <!-- 5. STRESS TIMELINE -->
+    <section class="card card-wide" id="section-timeline">
+      <div class="card-head">
+        <span class="eyebrow">05 &mdash; TIMELINE</span>
+        <h2>Stress Timeline</h2>
+      </div>
+      <div class="chart-box"><canvas id="timelineChart"></canvas></div>
+    </section>
+
+    <!-- 6. STRESS VS LAP TIME -->
+    <section class="card card-wide" id="section-vs-lap">
+      <div class="card-head">
+        <span class="eyebrow">06 &mdash; CORRELATION</span>
+        <h2>Stress vs. Lap Time</h2>
+      </div>
+      <div class="chart-box"><canvas id="vsLapChart"></canvas></div>
+    </section>
+
+    <!-- 7. AVG STRESS BY LAP -->
+    <section class="card card-wide" id="section-avg-lap">
+      <div class="card-head">
+        <span class="eyebrow">07 &mdash; BY LAP</span>
+        <h2>Average Stress by Lap</h2>
+      </div>
+      <div class="chart-box"><canvas id="avgLapChart"></canvas></div>
+    </section>
+
+    <!-- 8. KEY INSIGHTS -->
+    <section class="card" id="section-insights">
+      <div class="card-head">
+        <span class="eyebrow">08 &mdash; INSIGHTS</span>
+        <h2>Key Insights</h2>
+      </div>
+      <ul class="insights-list" id="insightsList"></ul>
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span>Silent Co-Driver &middot; Hackathon MVP</span>
+  <span id="footerFallbackNote"></span>
+</footer>
+
+<script src="/static/main.js"></script>
+</body>
+</html>

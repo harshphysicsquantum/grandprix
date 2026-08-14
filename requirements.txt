@@ -1,0 +1,14 @@
+Flask==3.0.3
+Werkzeug==3.0.3
+python-dotenv==1.2.2
+pandas==3.0.2
+numpy==2.4.4
+plotly==6.9.0
+statsmodels==0.14.6
+
+# Optional -- only needed for REAL speech-to-text / emotion recognition in
+# ai_engine.py. Without these, ai_engine.py still imports fine and simply
+# runs in DEMO mode (see DEMO_MODE / _load_models() in that file).
+openai-whisper
+transformers
+torch
